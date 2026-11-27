@@ -1,0 +1,56 @@
+<mxfile host="drawio">
+  <diagram name="smart-pointers-comparison">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="Smart Pointers at a Glance" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="500" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Box<T> -->
+        <mxCell id="10" value="&lt;b&gt;Box&lt;T&gt;&lt;/b&gt;&#xa;Box::new(5)&#xa;&#xa;single owner&#xa;heap allocation&#xa;no ref-count overhead&#xa;recursive types,&#xa;trait objects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Rc<T> -->
+        <mxCell id="11" value="&lt;b&gt;Rc&lt;T&gt;&lt;/b&gt;&#xa;Rc::new(5)&#xa;&#xa;multiple owners&#xa;ref-counted&#xa;single-threaded only&#xa;shared read-only&#xa;data (e.g. trees, graphs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="240" y="50" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Arc<T> -->
+        <mxCell id="12" value="&lt;b&gt;Arc&lt;T&gt;&lt;/b&gt;&#xa;Arc::new(5)&#xa;&#xa;multiple owners&#xa;atomic ref-count&#xa;thread-safe (Send+Sync)&#xa;shared data across&#xa;threads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="460" y="50" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- RefCell<T> -->
+        <mxCell id="13" value="&lt;b&gt;RefCell&lt;T&gt;&lt;/b&gt;&#xa;RefCell::new(5)&#xa;&#xa;interior mutability&#xa;borrow rules checked&#xa;at RUNTIME, not compile&#xa;panics on violation&#xa;(single-threaded only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="680" y="50" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Combined pattern label -->
+        <mxCell id="20" value="Common combination: Rc&lt;RefCell&lt;T&gt;&gt; — shared AND mutable (single-threaded)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="230" width="740" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="Rc::new(RefCell::new(data))&#xa;multiple owners, each can mutate through borrow_mut()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="230" y="260" width="440" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread-safe equivalent label -->
+        <mxCell id="22" value="Thread-safe equivalent: Arc&lt;Mutex&lt;T&gt;&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="740" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="Arc::new(Mutex::new(data))&#xa;multiple owners across threads, mutex enforces exclusive access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="230" y="370" width="440" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Footer note -->
+        <mxCell id="30" value="Box = ownership. Rc/Arc = shared ownership. RefCell/Mutex = mutability despite shared access." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="445" width="740" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

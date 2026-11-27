@@ -1,0 +1,94 @@
+<mxfile host="drawio">
+  <diagram name="concurrency-message-passing">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="Two Concurrency Models: Channels vs Shared State" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="10" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Channels section header -->
+        <mxCell id="3" value="&quot;Do not communicate by sharing memory; share memory by communicating.&quot; — mpsc channel" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="45" width="760" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread A (channels) -->
+        <mxCell id="10" value="Thread A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="120" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- mpsc::channel -->
+        <mxCell id="11" value="mpsc::channel" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="210" y="95" width="140" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread B (channels) -->
+        <mxCell id="12" value="Thread B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="370" y="90" width="120" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows Thread A -> channel -> Thread B -->
+        <mxCell id="13" style="edgeStyle=none;html=1;" edge="1" source="10" target="11" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" style="edgeStyle=none;html=1;" edge="1" source="11" target="12" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Channel description -->
+        <mxCell id="15" value="tx.send(value)  →  rx.recv()&#xa;ownership of `value` MOVES through the channel —&#xa;Thread A can no longer access it after sending" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="145" width="460" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Shared state section header -->
+        <mxCell id="20" value="Shared state — Arc&lt;Mutex&lt;T&gt;&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="210" width="760" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread A (shared) -->
+        <mxCell id="21" value="Thread A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="90" y="244" width="110" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread B (shared) -->
+        <mxCell id="22" value="Thread B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="230" y="244" width="110" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Thread C (shared) -->
+        <mxCell id="23" value="Thread C" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="370" y="244" width="110" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Mutex<data> -->
+        <mxCell id="24" value="Mutex&lt;data&gt;&#xa;wrapped in Arc for shared ownership" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5e9ff;strokeColor=#8a4fd1;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="324" width="200" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows threads -> mutex -->
+        <mxCell id="25" style="edgeStyle=none;html=1;" edge="1" source="21" target="24" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" style="edgeStyle=none;html=1;" edge="1" source="22" target="24" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" style="edgeStyle=none;html=1;" edge="1" source="23" target="24" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Mutex description -->
+        <mxCell id="28" value=".lock() blocks until exclusive access is granted;&#xa;the MutexGuard's Drop releases the lock automatically" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="390" width="420" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Footer note -->
+        <mxCell id="30" value="The compiler enforces correct usage of both patterns via the Send and Sync marker traits — a data race across threads is a compile error, not a runtime bug, in safe Rust." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="760" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

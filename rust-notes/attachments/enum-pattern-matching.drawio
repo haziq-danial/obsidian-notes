@@ -1,0 +1,50 @@
+<mxfile host="drawio">
+  <diagram name="enum-pattern-matching">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="Enums: One Type, Several Shapes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="10" width="520" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Enum definition code -->
+        <mxCell id="3" value="enum Shape {&#xa;    Circle(f64),&#xa;    Rectangle { width: f64, height: f64 },&#xa;    Triangle(f64, f64, f64),&#xa;}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=pre;rounded=0;fontSize=12;fontFamily=monospace;" vertex="1" parent="1">
+          <mxGeometry x="40" y="42" width="400" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- One value, one variant at a time label -->
+        <mxCell id="4" value="One value, one variant at a time" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="148" width="740" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Circle variant -->
+        <mxCell id="10" value="Shape::Circle(3.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="175" width="230" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Rectangle variant -->
+        <mxCell id="11" value="Shape::Rectangle&#xa;{ width:2.0, height:4.0 }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="175" width="230" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Triangle variant -->
+        <mxCell id="12" value="Shape::Triangle(3.0,4.0,5.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="580" y="175" width="230" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- match label -->
+        <mxCell id="20" value="match forces you to handle every variant — exhaustively, checked at compile time" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="740" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- match code -->
+        <mxCell id="21" value="fn area(s: &amp;Shape) -&gt; f64 {&#xa;    match s {&#xa;        Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,&#xa;        Shape::Rectangle { width, height } =&gt; width * height,&#xa;        Shape::Triangle(a, b, c) =&gt; { /* Heron's formula */ 0.0 }&#xa;        // omitting a variant here is a COMPILE ERROR, not a runtime surprise&#xa;    }&#xa;}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=pre;rounded=0;fontSize=12;fontFamily=monospace;" vertex="1" parent="1">
+          <mxGeometry x="40" y="272" width="740" height="140" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

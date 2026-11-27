@@ -1,0 +1,58 @@
+<mxfile host="drawio">
+  <diagram name="lifetime-diagram">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="Lifetimes: How Long a Reference Stays Valid" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="10" width="620" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Code block -->
+        <mxCell id="3" value="fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {&#xa;    if x.len() &gt; y.len() { x } else { y }&#xa;}&#xa;&#xa;fn main() {&#xa;    let s1 = String::from(&quot;long string&quot;);        // ---- 'a starts&#xa;    {&#xa;        let s2 = String::from(&quot;short&quot;);            // -- 'b starts&#xa;        let result = longest(s1.as_str(), s2.as_str());&#xa;        println!(&quot;{}&quot;, result);                     // ok, both s1 &amp; s2 alive&#xa;    }                                                // -- 'b ends (s2 dropped)&#xa;    // println!(&quot;{}&quot;, result);  ← would be an error if used here&#xa;}                                                    // ---- 'a ends" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=pre;rounded=0;fontSize=12;fontFamily=monospace;" vertex="1" parent="1">
+          <mxGeometry x="40" y="45" width="720" height="230" as="geometry"/>
+        </mxCell>
+
+        <!-- Timeline axis -->
+        <mxCell id="10" value="" style="line;strokeColor=#333333;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="640" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="t0" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="58" y="308" width="30" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="t3" style="text;html=1;strokeColor=none;fillColor=none;align=right;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="662" y="308" width="30" height="16" as="geometry"/>
+        </mxCell>
+
+        <!-- s1 lifetime bar -->
+        <mxCell id="13" value="" style="endArrow=none;startArrow=none;strokeColor=#3a6bc7;strokeWidth=10;strokeLinecap=round;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <sourcePoint x="80" y="330"/>
+            <targetPoint x="620" y="330"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="s1's lifetime" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#3a6bc7;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- s2 lifetime bar -->
+        <mxCell id="15" value="" style="endArrow=none;startArrow=none;strokeColor=#c77a3a;strokeWidth=10;strokeLinecap=round;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <sourcePoint x="200" y="360"/>
+            <targetPoint x="440" y="360"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="s2's lifetime (shorter, inner scope)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#c77a3a;" vertex="1" parent="1">
+          <mxGeometry x="200" y="370" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Footer note -->
+        <mxCell id="20" value="'a is the intersection (shorter) of the two input lifetimes — the returned reference lives no longer than the shortest-lived argument. Using `result` after s2 is dropped would be a dangling reference, caught at compile time." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="395" width="660" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

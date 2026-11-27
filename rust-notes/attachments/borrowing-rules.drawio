@@ -1,0 +1,28 @@
+<mxfile host="65bd71144e">
+    <diagram name="borrowing-rules" id="0">
+        <mxGraphModel dx="1047" dy="882" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" value="The Borrow Checker&#39;s Two Rules" vertex="1">
+                    <mxGeometry height="24" width="620" x="100" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" value="At any given time: EITHER any number of shared refs (&amp;T) OR exactly one exclusive ref (&amp;mut T) — never both." vertex="1">
+                    <mxGeometry height="24" width="760" x="30" y="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" parent="1" style="rounded=1;whiteSpace=pre;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;fontSize=12;fontFamily=monospace;verticalAlign=top;" value="&lt;b&gt;✓ Allowed: many shared borrows&lt;/b&gt;&#xa;&#xa;let s = String::from(&quot;hi&quot;);&#xa;let r1 = &amp;s;&#xa;let r2 = &amp;s;&#xa;println!(&quot;{} {}&quot;, r1, r2);  // fine&#xa;&#xa;Read-only access from multiple places is always safe" vertex="1">
+                    <mxGeometry height="130" width="360" x="30" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" parent="1" style="rounded=1;whiteSpace=pre;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;fontSize=12;fontFamily=monospace;verticalAlign=top;" value="&lt;b&gt;✓ Allowed: one exclusive borrow&lt;/b&gt;&#xa;&#xa;let mut s = String::from(&quot;hi&quot;);&#xa;let r1 = &amp;mut s;&#xa;r1.push_str(&quot;!&quot;);  // fine&#xa;&#xa;Sole write access — no aliasing possible" vertex="1">
+                    <mxGeometry height="130" width="360" x="430" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" parent="1" style="rounded=1;whiteSpace=pre;html=1;fillColor=#ffebee;strokeColor=#c62828;strokeWidth=2;align=left;fontSize=12;fontFamily=monospace;verticalAlign=top;" value="&lt;b&gt;✗ Rejected: mixing shared + exclusive&lt;/b&gt;&#xa;&#xa;let mut s = String::from(&quot;hi&quot;);&#xa;let r1 = &amp;s;&#xa;let r2 = &amp;mut s;  // ← error&#xa;println!(&quot;{}&quot;, r1);&#xa;&#xa;r1 could observe a value changing mid-read&#xa;— data race, rejected at compile time" vertex="1">
+                    <mxGeometry height="150" width="360" x="30" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" parent="1" style="rounded=1;whiteSpace=pre;html=1;fillColor=#ffebee;strokeColor=#c62828;strokeWidth=2;align=left;fontSize=12;fontFamily=monospace;verticalAlign=top;" value="&lt;b&gt;✗ Rejected: two exclusive borrows&lt;/b&gt;&#xa;&#xa;let mut s = String::from(&quot;hi&quot;);&#xa;let r1 = &amp;mut s;&#xa;let r2 = &amp;mut s;  // ← error&#xa;r1.push_str(&quot;!&quot;);&#xa;&#xa;Two writers could corrupt each other&#39;s changes&#xa;— rejected at compile time" vertex="1">
+                    <mxGeometry height="150" width="360" x="430" y="220" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

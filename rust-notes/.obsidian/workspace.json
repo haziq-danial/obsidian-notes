@@ -1,0 +1,222 @@
+{
+  "main": {
+    "id": "c6f65d1b5a8ebdbc",
+    "type": "split",
+    "children": [
+      {
+        "id": "d13ed78c00eff5b6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0938a6378fa854f7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Fundamentals/Console Input.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Console Input"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "23951bc2fc997e33",
+    "type": "split",
+    "children": [
+      {
+        "id": "1d580809fbe33909",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e7d4a1aaa7788a61",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "dd347e1bd330553d",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e7c20fc5a3df7c68",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "09d384703e064aa4",
+    "type": "split",
+    "children": [
+      {
+        "id": "d761fb14cb4a860f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e38760f64f9c78f3",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01 Fundamentals/Cargo and the Rust Toolchain.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9344a95c46c13d48",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01 Fundamentals/Cargo and the Rust Toolchain.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "1ae2081f5b717db6",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "9236bf63582f7a7a",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "79cf679e262b66f1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01 Fundamentals/Cargo and the Rust Toolchain.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "0938a6378fa854f7",
+  "lastOpenFiles": [
+    "01 Fundamentals/Cargo and the Rust Toolchain.md",
+    "01 Fundamentals/Console Input.md",
+    "00 MOC/Rust MOC.md",
+    "10 Glossary/Rust Glossary.md",
+    "attachments/borrowing-rules.svg",
+    "attachments/async-await-state-machine.svg",
+    "01 Fundamentals/Data Types.md",
+    "attachments/concurrency-message-passing.drawio",
+    "attachments/stack-vs-heap.drawio",
+    "attachments/smart-pointers-comparison.drawio",
+    "attachments/enum-pattern-matching.drawio",
+    "attachments/lifetime-diagram.drawio",
+    "attachments/ownership-move-semantics.drawio",
+    "attachments/cargo-workflow.drawio",
+    "attachments/borrowing-rules.drawio",
+    "attachments/async-await-state-machine.drawio",
+    "02 Ownership and Borrowing/Lifetimes.md",
+    "01 Fundamentals/Functions and Control Flow.md",
+    "01 Fundamentals/What is Rust.md",
+    "01 Fundamentals/Variables and Mutability.md",
+    "02 Ownership and Borrowing/Ownership.md",
+    "03 Types and Structures/Enums and Pattern Matching.md",
+    "03 Types and Structures/Generics.md",
+    "attachments/ownership-move-semantics.svg",
+    "attachments/cargo-workflow.svg",
+    "attachments/concurrency-message-passing.svg",
+    "attachments/smart-pointers-comparison.svg",
+    "attachments/enum-pattern-matching.svg",
+    "attachments/lifetime-diagram.svg"
+  ]
+}

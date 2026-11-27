@@ -1,0 +1,58 @@
+<mxfile host="65bd71144e">
+    <diagram name="cargo-workflow" id="0">
+        <mxGraphModel dx="1061" dy="896" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="31" edge="1" parent="1" source="12" style="edgeStyle=none;html=1;" target="20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" value="Cargo Project Layout and Workflow" vertex="1">
+                    <mxGeometry height="24" width="600" x="200" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=13;" value="Cargo.toml&#xa;deps, metadata, profile" vertex="1">
+                    <mxGeometry height="50" width="200" x="40" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=13;" value="Cargo.lock&#xa;exact resolved versions" vertex="1">
+                    <mxGeometry height="50" width="200" x="40" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=13;" value="src/main.rs&#xa;or src/lib.rs" vertex="1">
+                    <mxGeometry height="50" width="200" x="40" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;fontFamily=monospace;" value="cargo build" vertex="1">
+                    <mxGeometry height="45" width="160" x="320" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;fontFamily=monospace;" value="cargo run" vertex="1">
+                    <mxGeometry height="45" width="160" x="320" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;fontFamily=monospace;" value="cargo test" vertex="1">
+                    <mxGeometry height="45" width="160" x="320" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;fontFamily=monospace;" value="cargo check" vertex="1">
+                    <mxGeometry height="45" width="160" x="320" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=13;fontFamily=monospace;" value="cargo clippy / fmt" vertex="1">
+                    <mxGeometry height="45" width="160" x="320" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="30" edge="1" parent="1" source="10" style="edgeStyle=none;html=1;" target="20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=12;" value="target/debug/&#xa;unoptimized, fast to compile,&#xa;debug assertions on" vertex="1">
+                    <mxGeometry height="90" width="220" x="560" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="41" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=12;" value="target/release/&#xa;cargo build --release&#xa;optimized, slower to compile" vertex="1">
+                    <mxGeometry height="90" width="220" x="560" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="42" edge="1" parent="1" source="20" style="edgeStyle=none;html=1;" target="40">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="43" edge="1" parent="1" source="21" style="edgeStyle=none;html=1;" target="40">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="50" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="crates.io is the central registry Cargo.toml dependencies resolve against by default, downloading and compiling each crate (and transitively, its own dependencies) as part of the build." vertex="1">
+                    <mxGeometry height="40" width="740" x="40" y="390" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

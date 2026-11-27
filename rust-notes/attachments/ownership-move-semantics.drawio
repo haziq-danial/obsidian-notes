@@ -1,0 +1,73 @@
+<mxfile host="drawio">
+  <diagram name="ownership-move-semantics">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="Move Semantics: let s2 = s1;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="540" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Code -->
+        <mxCell id="3" value="let s1 = String::from(&quot;hi&quot;);&#xa;let s2 = s1;   // s1 moved into s2&#xa;// println!(&quot;{}&quot;, s1);  ← compile error" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=pre;rounded=0;fontSize=13;fontFamily=monospace;" vertex="1" parent="1">
+          <mxGeometry x="60" y="42" width="560" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Before the move -->
+        <mxCell id="4" value="Before the move" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <!-- s1 stack (before) -->
+        <mxCell id="5" value="s1&#xa;ptr | len:2 | cap:2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <!-- heap "hi" (before) -->
+        <mxCell id="6" value="&quot;hi&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="310" y="160" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <!-- arrow s1 -> heap -->
+        <mxCell id="7" style="edgeStyle=none;html=1;" edge="1" source="5" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- After the move -->
+        <mxCell id="8" value="After the move" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="120" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <!-- s1 invalidated (after) -->
+        <mxCell id="9" value="s1&#xa;invalidated —&#xa;compiler forbids use" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=2;fontSize=11;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="145" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <!-- s2 stack (after) -->
+        <mxCell id="10" value="s2&#xa;ptr | len:2 | cap:2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#3a6bc7;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="145" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <!-- heap "hi" (after) -->
+        <mxCell id="11" value="&quot;hi&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#c77a3a;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="810" y="160" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <!-- arrow s2 -> heap (after) -->
+        <mxCell id="12" style="edgeStyle=none;html=1;" edge="1" source="10" target="11" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Explanation -->
+        <mxCell id="20" value="Only the stack handle (ptr/len/cap) is copied — the heap data is NOT duplicated.&#xa;Rust then treats s1 as invalid to prevent a &quot;double free&quot; when both s1 and s2 would otherwise&#xa;try to free the same heap memory when they go out of scope." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="260" width="800" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="21" value="" style="line;strokeColor=#cccccc;" vertex="1" parent="1">
+          <mxGeometry x="60" y="335" width="820" height="10" as="geometry"/>
+        </mxCell>
+
+        <!-- Copy types note -->
+        <mxCell id="22" value="&lt;b&gt;Types implementing Copy (i32, bool, char, tuples of Copy types) don't move — they duplicate instead:&lt;/b&gt;&#xa;let x = 5; let y = x; // both x and y remain valid, independent copies" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="345" width="820" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
