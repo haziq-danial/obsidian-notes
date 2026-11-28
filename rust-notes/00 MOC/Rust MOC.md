@@ -18,6 +18,7 @@ This is the entry point into the vault. Everything is cross-linked with `[[wikil
 - [[Data Types]]
 - [[Functions and Control Flow]]
 - [[Console Input]]
+- [[File IO]]
 
 ## 2 — Ownership and Borrowing
 - [[Ownership]]

@@ -8,20 +8,77 @@
         "type": "tabs",
         "children": [
           {
-            "id": "0938a6378fa854f7",
+            "id": "c4ad1c1a29cde53d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 Fundamentals/Console Input.md",
+                "file": "05 Collections and Iterators/Iterators and Closures.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Console Input"
+              "title": "Iterators and Closures"
+            }
+          },
+          {
+            "id": "9cdb18ccdec8721c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Fundamentals/Functions and Control Flow.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Functions and Control Flow"
+            }
+          },
+          {
+            "id": "9f6f75c86ad9fc1d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03 Types and Structures/Structs.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Structs"
+            }
+          },
+          {
+            "id": "bd3fdaccab271ec7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Fundamentals/Data Types.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Data Types"
+            }
+          },
+          {
+            "id": "0cfe6d08708c861c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Fundamentals/File IO.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "File IO"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -187,15 +244,25 @@
       "bases:Create new base": false
     }
   },
-  "active": "0938a6378fa854f7",
+  "active": "e7d4a1aaa7788a61",
   "lastOpenFiles": [
-    "01 Fundamentals/Cargo and the Rust Toolchain.md",
+    "Untitled",
     "01 Fundamentals/Console Input.md",
+    "01 Fundamentals/File IO.md",
+    "03 Types and Structures/Structs.md",
+    "05 Collections and Iterators/Common Collections.md",
+    "01 Fundamentals/Data Types.md",
+    "05 Collections and Iterators/Iterators and Closures.md",
+    "01 Fundamentals/Functions and Control Flow.md",
+    "04 Error Handling/Option and Result.md",
+    "01 Fundamentals/Variables and Mutability.md",
+    "03 Types and Structures/Enums and Pattern Matching.md",
+    "03 Types and Structures/Generics.md",
+    "01 Fundamentals/Cargo and the Rust Toolchain.md",
     "00 MOC/Rust MOC.md",
     "10 Glossary/Rust Glossary.md",
     "attachments/borrowing-rules.svg",
     "attachments/async-await-state-machine.svg",
-    "01 Fundamentals/Data Types.md",
     "attachments/concurrency-message-passing.drawio",
     "attachments/stack-vs-heap.drawio",
     "attachments/smart-pointers-comparison.drawio",
@@ -206,12 +273,8 @@
     "attachments/borrowing-rules.drawio",
     "attachments/async-await-state-machine.drawio",
     "02 Ownership and Borrowing/Lifetimes.md",
-    "01 Fundamentals/Functions and Control Flow.md",
     "01 Fundamentals/What is Rust.md",
-    "01 Fundamentals/Variables and Mutability.md",
     "02 Ownership and Borrowing/Ownership.md",
-    "03 Types and Structures/Enums and Pattern Matching.md",
-    "03 Types and Structures/Generics.md",
     "attachments/ownership-move-semantics.svg",
     "attachments/cargo-workflow.svg",
     "attachments/concurrency-message-passing.svg",
